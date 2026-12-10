@@ -207,7 +207,14 @@ const App = () => {
     setPosted('');
     try {
       const note = state.brief.markdown;
-      const response = await invoke('saveNote', { issueKey, cloudId, siteUrl, note, postComment: true });
+      const response = await invoke('saveNote', {
+        issueKey,
+        cloudId,
+        siteUrl,
+        note,
+        brief: state.brief,
+        postComment: true,
+      });
       setPosted(response && response.ok ? 'Posted as a comment.' : `Could not post: ${(response && response.error) || 'unknown'}`);
     } catch (error) {
       setPosted(`Could not post: ${String(error && error.message ? error.message : error)}`);

@@ -88,7 +88,14 @@ async function getIssue(issueKey, opts = {}) {
   return normaliseIssue(payload, { url: opts.url || issueUrl(opts.cloudId, issueKey) });
 }
 
-async function getComments(issueKey) {
+/** Browsable link to one comment, so a source opens the words it quotes. */
+function commentUrl(siteUrl, issueKey, commentId) {
+  if (!siteUrl) return '';
+  const base = String(siteUrl).replace(/\/$/, '');
+  return `${base}/browse/${encodeURIComponent(issueKey)}?focusedCommentId=${encodeURIComponent(commentId)}`;
+}
+
+async function getComments(issueKey, opts = {}) {
   const response = await api
     .asUser()
     .requestJira(
@@ -108,7 +115,7 @@ async function getComments(issueKey) {
     created: comment.created,
     updated: comment.updated,
     text: comment.body,
-    url: comment.self || '',
+    url: commentUrl(opts.siteUrl, issueKey, comment.id),
   }));
 }
 
@@ -151,6 +158,24 @@ async function searchSimilar(terms, opts = {}) {
     projectKey: issue.fields && issue.fields.project && issue.fields.project.key,
     url: opts.cloudId ? `https://${opts.cloudId}.atlassian.net/browse/${issue.key}` : null,
   }));
+}
+
+/** Post a prepared ADF document as an issue comment. */
+async function postCommentDoc(issueKey, doc) {
+  const body = { body: doc };
+  const response = await api
+    .asUser()
+    .requestJira(route`/rest/api/3/issue/${encodeURIComponent(issueKey)}/comment`, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+  if (!response.ok) {
+    const detail = await safeText(response);
+    throw new Error(`Comment could not be posted (${response.status}): ${detail}`);
+  }
+  return response.json();
 }
 
 /** Post a markdown-ish note as an issue comment (paragraphs kept, no markup). */
@@ -204,6 +229,7 @@ module.exports = {
   getComments,
   searchSimilar,
   postComment,
+  postCommentDoc,
   normaliseIssue,
   getBaseUrl,
   issueUrl,

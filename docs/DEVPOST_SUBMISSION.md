@@ -8,7 +8,7 @@ repository quote the same words.
 - **Project name:** Baton
 - **Tagline:** Context that travels with the work — a handoff brief built from Jira, Confluence and Teamwork Graph.
 - **Category:** Apps for Software Teams
-- **Demo video:** https://youtu.be/iCWvfR1ZKh0 (1:36, public)
+- **Demo video:** https://youtu.be/TlNQmxX_v84 (1:21, public — live screen recording of the deployed app)
 - **Repository:** https://github.com/gongback-lab/baton-context-handoff (Apache-2.0)
 - **Installation link:** see docs/INSTALL.md
 - **Built with:** Atlassian Forge, Node.js 24, UI Kit 2 (`@forge/react`), Forge resolver, Forge storage, Jira REST API v3, Confluence REST API and CQL, Teamwork Graph curated queries, Rovo agent / Rovo skill / Rovo MCP modules, GitHub Actions-free plain `node:test`.
@@ -46,7 +46,7 @@ Over Rovo, "What do I need to know to take over PLAT-33510?" returns the same br
 - **Evidence over vibes:** the LLM never produces the evidence. The Rovo agent's prompt forbids inventing a decision, owner or link; it turns the structured brief into prose and chooses what matters for the reader.
 - **Teamwork Graph through curated queries:** `jiraWorkItemGoals`, `jiraWorkItemLinkedExternalPullRequests`, `jiraWorkItemLinkedExternalDeployments`, `jiraSpaceWorkItems`, with per-object-type scopes declared in the manifest.
 - **Honest degradation:** a missing graph scope returns an empty signal, not a guess; every source failure lands in `diagnostics` and is visible in the panel.
-- **18 unit tests** with `node:test` cover parsing, extraction, scoring boundaries and drift in both directions.
+- **26 unit tests** with `node:test` cover parsing, extraction, scoring boundaries, drift in both directions, and the comment renderer.
 
 ## Challenges we ran into
 

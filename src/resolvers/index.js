@@ -1,10 +1,10 @@
 import Resolver from '@forge/resolver';
-import api from '@forge/api';
+import { storage } from '@forge/api';
 
 import { analyseIssue } from '../core/analyze';
+import { briefToAdf } from '../core/adf';
 import jira from '../data/jira';
 
-const { storage } = api;
 const resolver = new Resolver();
 
 /** Brief for the issue the panel is rendered on. */
@@ -23,7 +23,7 @@ resolver.define('getBrief', async ({ payload, context }) => {
 
 /** Save a note the person wrote or approved, optionally posting it as a comment. */
 resolver.define('saveNote', async ({ payload, context }) => {
-  const { issueKey, cloudId, note, postComment } = payload || {};
+  const { issueKey, cloudId, note, postComment, brief } = payload || {};
   if (!issueKey || !note || !note.trim()) {
     return { ok: false, error: 'A note is required.' };
   }
@@ -34,7 +34,11 @@ resolver.define('saveNote', async ({ payload, context }) => {
     await storage.set(key, notes);
 
     if (postComment) {
-      await jira.postComment(issueKey, note.trim());
+      if (brief && brief.issue) {
+        await jira.postCommentDoc(issueKey, briefToAdf(brief));
+      } else {
+        await jira.postComment(issueKey, note.trim());
+      }
     }
     return { ok: true, savedNotes: notes.length, commented: Boolean(postComment) };
   } catch (error) {
