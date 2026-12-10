@@ -89,4 +89,4 @@ Baton is a Forge app deployed with `forge deploy` and installed on a Jira Cloud 
 Baton consumes the graph through four curated queries and declares one scope per object type it reads (`read:graph:issue:jira`, `read:graph:issue-comment:jira`, `read:graph:project:jira`, `read:graph:user:atlassian`, `read:graph:goal:atlassian`, `read:graph:pull-request:external`, `read:graph:deployment:external`). The signals change what the brief says: an issue that is not linked to a goal, or that has three deployments recorded, is a different handoff.
 
 ### Best Marketplace published app
-Submitted for Marketplace listing; the listing link is added to the repository README when the review completes.
+Marketplace-ready, not submitted during the judging period on purpose. Atlassian's documentation states that once a Forge app is submitted for listing it can no longer be shared via an installation link, and the hackathon requires a working installation link for judges. So the listing submission is a deliberate post-judging step; sharing is enabled and the listing details (support contact, privacy policy, terms) are already set in the developer console.

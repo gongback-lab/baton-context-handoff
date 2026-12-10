@@ -9,7 +9,7 @@ Teams do not lose context because nobody wrote it down. They lose it because wha
 Built for **Codegeist 2026** (Apps for Software Teams).
 
 - **Demo video:** https://youtu.be/iCWvfR1ZKh0
-- **Installation link:** see [docs/INSTALL.md](docs/INSTALL.md)
+- **Installation link:** [docs/INSTALL.md](docs/INSTALL.md)
 - **Rovo agent, Rovo skill, MCP tools, Teamwork Graph:** all four surfaces ship in this one app (see [Bonus prizes](#bonus-prizes)).
 
 ---
@@ -72,7 +72,7 @@ Every hard rule is visible in the UI: each score factor shows what it earned and
 
 **Best Teamwork Graph integration.** Baton consumes the graph through curated queries — `jiraWorkItemGoals`, `jiraWorkItemLinkedExternalPullRequests`, `jiraWorkItemLinkedExternalDeployments` and `jiraSpaceWorkItems` — with per-object-type scopes declared in the manifest (`read:graph:issue:jira`, `read:graph:issue-comment:jira`, `read:graph:project:jira`, `read:graph:user:atlassian`, `read:graph:goal:atlassian`, `read:graph:pull-request:external`, `read:graph:deployment:external`). The graph is what turns "this issue" into "this issue, its goal, its deployments and the work moving around it".
 
-**Best Marketplace published app.** Submitted for listing; see [docs/INSTALL.md](docs/INSTALL.md).
+**Best Marketplace published app.** Marketplace-ready but deliberately not submitted until after judging: submitting a Forge app for listing disables the installation link that judges need, so listing is a one-click step after the judging period (sharing is enabled, and support contact, privacy policy and terms are set in the developer console).
 
 ## Tests
 
