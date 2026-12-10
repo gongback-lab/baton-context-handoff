@@ -1,0 +1,154 @@
+app:
+  id: ari:cloud:ecosystem::app/8af4b44d-8907-4da1-a1ef-09e70e8d2aa1
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+  licensing:
+    enabled: false
+
+modules:
+  jira:issuePanel:
+    - key: baton-handoff-panel
+      resource: panel
+      render: native
+      resolver:
+        function: resolver
+      title: Baton
+      label: Context brief
+      icon: resource:icons;baton.svg
+
+  action:
+    - key: build-handoff-brief
+      name: Build handoff brief
+      function: buildHandoffBrief
+      actionVerb: GET
+      description: |
+        Builds the handoff brief for a Jira work item: decisions on record with sources, unanswered questions, related work, cross-app signals and a context-fidelity score. Use when someone takes over or asks what they must know about an issue.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: Key of the Jira work item to brief, for example PROJ-142
+
+    - key: find-related-context
+      name: Find related context
+      function: findRelatedContext
+      actionVerb: GET
+      description: |
+        Searches Jira and Confluence for work, pages and decisions that touch a topic, component or issue, with links and the decision statements found. Use when the user names a topic instead of an issue key.
+      inputs:
+        query:
+          title: Topic or keywords
+          type: string
+          required: true
+          description: Words describing the topic, component, or issue to search for
+
+    - key: check-decision-drift
+      name: Check decision drift
+      function: checkDecisionDrift
+      actionVerb: GET
+      description: |
+        Compares an issue's wording against decisions already recorded around it and flags places where the new work looks like it contradicts or reverses one, quoting the trigger. Use before approving or closing a change to settled ground.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: Key of the Jira work item to check
+
+    - key: save-handoff-note
+      name: Save handoff note
+      function: saveHandoffNote
+      actionVerb: CREATE
+      description: |
+        Saves a handoff note against a Jira work item so the next person finds it, optionally also posting it as a comment. Use only at the end of a handoff, with note text the user has approved.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: Key of the Jira work item the note belongs to
+        note:
+          title: Handoff note
+          type: string
+          required: true
+          description: The note text to save, in markdown
+        postComment:
+          title: Post as issue comment
+          type: boolean
+          required: false
+          description: When true, also post the note as a comment on the issue
+
+  rovo:agent:
+    - key: baton-agent
+      name: Baton
+      description: Keeps context with the work - decisions, open questions and
+        cross-app signals for any issue or topic.
+      icon: resource:icons;baton.svg
+      prompt: resource:agent-prompt;agent-prompt.md
+      conversationStarters:
+        - What do I need to know to take over PROJ-101?
+        - Which decisions are on record for the billing migration?
+        - Does this change contradict anything we already decided?
+      actions:
+        - build-handoff-brief
+        - find-related-context
+        - check-decision-drift
+        - save-handoff-note
+      skills:
+        - handoff-brief
+
+  rovo:skill:
+    - key: handoff-brief
+      source:
+        dir: skills/handoff-brief
+      dependencies:
+        tools:
+          - build-handoff-brief
+          - find-related-context
+          - check-decision-drift
+
+  rovo:mcp:
+    - key: baton-context-mcp
+      name: Baton Context
+      tools:
+        - build-handoff-brief
+        - find-related-context
+        - check-decision-drift
+        - save-handoff-note
+
+  function:
+    - key: resolver
+      handler: resolvers/index.handler
+    - key: buildHandoffBrief
+      handler: actions/index.buildHandoffBrief
+    - key: findRelatedContext
+      handler: actions/index.findRelatedContext
+    - key: checkDecisionDrift
+      handler: actions/index.checkDecisionDrift
+    - key: saveHandoffNote
+      handler: actions/index.saveHandoffNote
+
+resources:
+  - key: panel
+    path: src/frontend/index.jsx
+  - key: icons
+    path: src/icons
+  - key: agent-prompt
+    path: src/prompts
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+    - search:confluence
+    - storage:app
+    - read:graph:issue:jira
+    - read:graph:issue-comment:jira
+    - read:graph:project:jira
+    - read:graph:user:atlassian
+    - read:graph:goal:atlassian
+    - read:graph:pull-request:external
+    - read:graph:deployment:external

@@ -1,0 +1,20 @@
+{
+  "name": "baton-context-handoff",
+  "version": "1.0.0",
+  "description": "Baton - context that travels with the work. A Forge app that builds a handoff brief from Jira, Confluence and Teamwork Graph, exposes it as a Rovo agent and as MCP tools.",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "test:watch": "node --test --watch test/"
+  },
+  "dependencies": {
+    "@forge/api": "^6.4.3",
+    "@forge/bridge": "^5.17.0",
+    "@forge/react": "^11.17.0",
+    "@forge/resolver": "^1.8.0"
+  }
+}
