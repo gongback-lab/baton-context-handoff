@@ -8,7 +8,7 @@ Teams do not lose context because nobody wrote it down. They lose it because wha
 
 Built for **Codegeist 2026** (Apps for Software Teams).
 
-- **Demo video:** <https://youtu.be/VIDEO_ID>
+- **Demo video:** https://youtu.be/iCWvfR1ZKh0
 - **Installation link:** see [docs/INSTALL.md](docs/INSTALL.md)
 - **Rovo agent, Rovo skill, MCP tools, Teamwork Graph:** all four surfaces ship in this one app (see [Bonus prizes](#bonus-prizes)).
 
